@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bONd｜AIスキルを学び、インターンへ！</title>
+<meta name="description" content="大学1・2年生向けAI研修（土日2日間・受講料無料）。自分でWebサイトやアプリが作れるようになり、インターンで企業とつながる新サービス。">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="apple-touch-icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#ee5a4f; --orange:#f59a2b; --green:#3f9d4a; --lime:#e3f08a;
+  --gold:#c9a15a; --gold-soft:#e8d3a5;
+  --ink:#241f20; --ink2:#4a4244; --cream:#fffaf3; --paper:#ffffff; --blush:#fff1e6;
+  --grad:linear-gradient(120deg,var(--coral),var(--orange));
+  --head:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  --body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --serif:"Cormorant Garamond","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.85;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.eyebrow{display:block;text-align:center;font-family:var(--serif);font-size:.95rem;font-weight:600;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+h2{font-family:var(--head);font-size:1.6rem;font-weight:900;text-align:center;margin:2px 0 14px;letter-spacing:.06em}
+.rule{width:56px;height:2px;margin:0 auto 32px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* HERO */
+.hero{position:relative;text-align:center;padding:36px 0 64px;overflow:hidden;background:
+  radial-gradient(520px 320px at 100% -5%,rgba(245,154,43,.22),transparent 70%),
+  radial-gradient(460px 320px at -10% 0%,rgba(238,90,79,.16),transparent 70%),
+  var(--cream)}
+.logo{margin-bottom:22px}
+.logo img{width:150px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 20px rgba(36,31,32,.15))}
+.tag{display:inline-block;border:1px solid var(--gold);color:#8c6a2c;background:rgba(255,255,255,.7);border-radius:999px;padding:5px 20px;font-size:.82rem;font-weight:500;letter-spacing:.16em}
+.hero h1{font-family:var(--head);font-weight:900;font-size:clamp(2.1rem,9.2vw,3.3rem);line-height:1.32;margin:22px 0 18px;letter-spacing:.05em}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--ink2);font-size:.95rem;margin-bottom:20px}
+.skill{display:inline-block;font-family:var(--head);font-weight:700;font-size:1rem;padding:8px 22px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--gold-soft),0 8px 22px rgba(201,161,90,.18)}
+.skill em{font-style:normal;color:var(--coral)}
+
+/* PRICE */
+.price{position:relative;margin:34px auto 0;max-width:520px;border-radius:28px;padding:28px 20px 26px;color:#fff;background:linear-gradient(155deg,#2b2325 0%,#1b1617 100%);box-shadow:0 24px 50px rgba(36,31,32,.28);overflow:hidden}
+.price::before{content:"";position:absolute;inset:6px;border-radius:23px;border:1px solid rgba(201,161,90,.55);pointer-events:none}
+.price::after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;background:radial-gradient(circle,rgba(245,154,43,.35),transparent 65%)}
+.price-top{position:relative;z-index:1;font-family:var(--serif);letter-spacing:.3em;color:var(--gold-soft);font-size:.85rem;text-transform:uppercase}
+.price-lead{position:relative;z-index:1;font-family:var(--head);font-weight:700;margin:6px 0 10px;font-size:1rem}
+.price-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px}
+.old{color:rgba(255,255,255,.6)}
+.old small,.new small{display:block;font-size:.72rem;letter-spacing:.2em}
+.old span{font-family:var(--serif);font-size:1.7rem;font-weight:600;text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.old i,.new i{font-style:normal;font-family:var(--head);font-size:.9rem;margin-left:2px}
+.to{color:var(--gold);font-size:1.4rem}
+.new span{font-family:var(--serif);font-size:5.6rem;font-weight:700;line-height:.95;background:linear-gradient(180deg,#ffe3a6,#f5a53a 55%,#ee5a4f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.new i{font-size:1.5rem;color:#ffd58a}
+.new em{display:inline-block;font-style:normal;font-family:var(--head);font-weight:900;font-size:.95rem;letter-spacing:.2em;color:var(--ink);background:linear-gradient(120deg,#ffe3a6,#f5b64a);border-radius:999px;padding:1px 18px;margin-top:6px}
+.note{font-size:.76rem;color:#6b6264;margin-top:16px;line-height:1.7}
+
+/* BUTTON */
+.cta{margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--head);font-weight:900;font-size:1.05rem;letter-spacing:.1em;border-radius:999px;padding:17px 40px;background:linear-gradient(120deg,#38a15a,#2e8b4a);box-shadow:0 12px 26px rgba(46,139,74,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(46,139,74,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn::after{content:"→";font-family:var(--serif);font-size:1.3rem;font-weight:700}
+
+/* POINTS */
+.list{list-style:none;display:grid;gap:12px}
+.list li{position:relative;background:var(--paper);border-radius:16px;padding:16px 18px 16px 58px;font-weight:500;box-shadow:0 1px 0 rgba(201,161,90,.35),0 10px 24px rgba(36,31,32,.05)}
+.list li::before{content:"";position:absolute;left:20px;top:50%;width:20px;height:20px;transform:translateY(-50%);border-radius:50%;background:var(--grad)}
+.list li::after{content:"";position:absolute;left:27px;top:calc(50% - 4px);width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* PARTNERS */
+.partners{padding-top:8px}
+.pbox{position:relative;text-align:center;background:var(--paper);border-radius:26px;padding:34px 20px 30px;box-shadow:0 1px 0 rgba(201,161,90,.45),0 20px 44px rgba(36,31,32,.08);overflow:hidden}
+.pbox::before{content:"";position:absolute;inset:6px;border-radius:21px;border:1px solid rgba(201,161,90,.4);pointer-events:none}
+.pbox .lbl{font-family:var(--head);font-weight:700;letter-spacing:.12em;font-size:.95rem;color:var(--ink2)}
+.big{font-family:var(--serif);font-weight:700;line-height:1;font-size:6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 2px}
+.big small{font-family:var(--head);font-size:1.5rem;font-weight:900;margin-left:4px;background:none;color:var(--coral);-webkit-text-fill-color:var(--coral)}
+.pbox p.sub{font-size:.92rem;color:var(--ink2);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chips span{font-family:var(--head);font-weight:700;font-size:.9rem;padding:8px 18px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--gold-soft)}
+.chips span.hot{color:#fff;background:var(--grad);box-shadow:0 8px 18px rgba(238,90,79,.3)}
+
+/* FLOW */
+.flow{background:linear-gradient(180deg,var(--blush),#fff7ee)}
+.steps{display:grid;gap:14px}
+.step{position:relative;background:var(--paper);border-radius:20px;padding:22px 22px 22px 84px;box-shadow:0 1px 0 rgba(201,161,90,.35),0 12px 28px rgba(36,31,32,.06)}
+.num{position:absolute;left:22px;top:14px;font-family:var(--serif);font-size:3.4rem;font-weight:700;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-family:var(--head);font-size:1.08rem;font-weight:900;letter-spacing:.06em}
+.step p{font-size:.9rem;color:var(--ink2);margin-top:2px}
+.arrow{text-align:center;color:var(--gold);line-height:1;font-size:.8rem}
+
+/* INFO */
+.card{background:var(--paper);border-radius:22px;padding:10px 22px;box-shadow:0 1px 0 rgba(201,161,90,.4),0 16px 36px rgba(36,31,32,.07)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:16px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #f0e4cf}
+th{width:6.2em;font-family:var(--head);font-weight:700;font-size:.88rem;letter-spacing:.14em;color:#a07a30;white-space:nowrap}
+tr:last-child th,tr:last-child td{border-bottom:0}
+td small{color:var(--ink2);font-size:.82rem}
+.hl{font-family:var(--head);font-weight:900;color:var(--coral);font-size:1.25rem}
+
+/* BOTTOM */
+.bottom{position:relative;margin-top:24px;text-align:center;color:#fff;padding:64px 20px 72px;background:
+  radial-gradient(400px 260px at 90% 0,rgba(245,154,43,.4),transparent 70%),
+  linear-gradient(155deg,#2b2325,#1b1617);border-radius:36px 36px 0 0}
+.bottom .eyebrow{color:var(--gold-soft)}
+.bottom h2{color:#fff}
+.bottom p{color:rgba(255,255,255,.8);font-size:.92rem}
+.bottom .btn{background:var(--grad);box-shadow:0 14px 30px rgba(238,90,79,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.qr{display:inline-block;background:#fff;padding:12px;border-radius:18px;margin-top:26px;box-shadow:0 0 0 1px var(--gold);color:var(--ink2)}
+.qr-box{width:132px;height:132px}
+.qr small{display:block;font-size:.7rem;letter-spacing:.14em;margin-top:6px}
+footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:22px 16px;font-size:.78rem;letter-spacing:.12em}
+
+@media(min-width:640px){
+  section{padding:84px 0}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{padding:70px 18px 24px;text-align:center}
+  .num{left:50%;top:14px;transform:translateX(-50%)}
+  .arrow{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><img src="logo.webp" alt="bONd Believe on Dream" width="150" height="150"></div>
+    <div><span class="tag">大学1・2年生向け｜インターン志望の方へ</span></div>
+    <h1>AIスキルを学び、<br><em>インターンへ！</em></h1>
+    <p class="lead">大学生を2日間で育て、インターン生として<br>上場企業や有名社長と繋ぐ新サービス</p>
+    <span class="skill">自分で<em>Webサイト・アプリ</em>が作れるようになる</span>
+
+    <div class="price">
+      <div class="price-top">Special Offer</div>
+      <div class="price-lead">通常15万円のAI研修が、受講料無料</div>
+      <div class="price-row">
+        <div class="old"><small>通常</small><span>150,000<i>円</i></span></div>
+        <div class="to">▶</div>
+        <div class="new"><small>受講料</small><span>0<i>円</i></span><br><em>無料</em></div>
+      </div>
+    </div>
+    <p class="note">※無料なのは受講料です。当日、Claude Proプラン（月払い・1か月分／月額約3,000円）への課金が必要です（ご自身の負担）。</p>
+    <div class="cta"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Recommended</span>
+      <h2>こんな人におすすめ</h2><div class="rule"></div>
+      <ul class="list">
+        <li>大学1・2年生で、インターンに挑戦したい</li>
+        <li>就活やキャリアに役立つスキルを大学生のうちに身につけたい</li>
+        <li>なかなか出会えない、知られざる業界・企業のインターンに挑戦したい</li>
+        <li>AIを使って、自分でWebサイトやアプリを作ってみたい</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="wrap">
+      <span class="eyebrow">Internship Network</span>
+      <h2>紹介できるインターン先</h2><div class="rule"></div>
+      <div class="pbox">
+        <div class="lbl">インターン先リスト</div>
+        <div class="big">100<small>社以上</small></div>
+        <p class="sub">あなたの希望に合わせて、bONdが企業を探してご紹介します。</p>
+        <div class="chips">
+          <span class="hot">外資系企業のインターンも</span>
+          <span>上場企業</span>
+          <span>勤務内容もさまざま</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow">
+    <div class="wrap">
+      <span class="eyebrow">Flow</span>
+      <h2>参加の流れ</h2><div class="rule"></div>
+      <div class="steps">
+        <div class="step"><div class="num">01</div><h3>AI研修（土日2日間）</h3><p>AIスキルを学び、自分でWebサイトやアプリを作れるように。</p></div>
+        <div class="arrow">▼</div>
+        <div class="step"><div class="num">02</div><h3>要望をヒアリング</h3><p>あなたのやりたいこと・興味を聞いて、合う企業を探します。</p></div>
+        <div class="arrow">▼</div>
+        <div class="step"><div class="num">03</div><h3>インターンで企業とつながる</h3><p>外資系企業も含む100社以上のリストから、あなたに合う企業をご紹介。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Information</span>
+      <h2>研修の開催情報</h2><div class="rule"></div>
+      <div class="card">
+        <table>
+          <tr><th>開催</th><td>毎週土日の2日間（土曜・日曜で1セット）</td></tr>
+          <tr><th>時間</th><td>2日とも 11:00〜18:00</td></tr>
+          <tr><th>場所</th><td>西新宿6-12-6<br><small>新宿駅から徒歩17分／西新宿駅から徒歩5分ほど</small></td></tr>
+          <tr><th>持ち物</th><td>パソコン</td></tr>
+          <tr><th>ご注意</th><td>当日、<b>Claude Proプラン</b>への課金が必要です（ご自身の負担）。<br><small>・<b>月払い（1か月分）のプラン</b>でOK<br>・月額<b>約3,000円</b>（為替や税により変わることがあります）<br>・研修の受講料とは別です</small></td></tr>
+          <tr><th>対象</th><td>インターンを志望する大学1・2年生</td></tr>
+          <tr><th>受講料</th><td><s>通常15万円</s> → <span class="hl">無料</span><br><small>※Claude Proプラン（月払い・月額約3,000円）の課金は別途必要</small></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h2>予約は公式LINEから</h2><div class="rule"></div>
+      <p>公式LINEを友だち追加して、予約フォームへお進みください</p>
+      <div class="cta"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
+      <div class="qr"><div id="qr" class="qr-box"></div><small>QRコードからもOK</small></div>
+    </div>
+  </div>
+</main>
+
+<footer>運営：ZeRise　／　bONd（Believe on Dream）</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+try{
+  new QRCode(document.getElementById("qr"),{text:"https://line.me/R/ti/p/@834qpdjd",width:132,height:132});
+}catch(e){document.querySelector(".qr").style.display="none";}
+</script>
+</body>
+</html>
