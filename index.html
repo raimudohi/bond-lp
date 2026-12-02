@@ -102,6 +102,15 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 td small{color:var(--ink2);font-size:.82rem}
 .hl{font-family:var(--head);font-weight:900;color:var(--coral);font-size:1.25rem}
 
+/* FAQ */
+.qa{display:grid;gap:10px}
+.qa details{background:var(--paper);border-radius:16px;box-shadow:0 1px 0 rgba(201,161,90,.35),0 10px 24px rgba(36,31,32,.05);overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:16px 48px 16px 20px;position:relative;font-family:var(--head);font-weight:700}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:1.5rem;color:var(--gold);transition:transform .2s}
+.qa details[open] summary::after{content:"−"}
+.qa p{padding:0 20px 18px;font-size:.92rem;color:var(--ink2)}
+
 /* BOTTOM */
 .bottom{position:relative;margin-top:24px;text-align:center;color:#fff;padding:64px 20px 72px;background:
   radial-gradient(400px 260px at 90% 0,rgba(245,154,43,.4),transparent 70%),
@@ -207,6 +216,21 @@ footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:2
           <tr><th>対象</th><td>インターンを志望する大学1・2年生</td></tr>
           <tr><th>受講料</th><td><s>通常15万円</s> → <span class="hl">無料</span><br><small>※Claude Proプラン（月払い・月額約3,000円）の課金は別途必要</small></td></tr>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <span class="eyebrow">Q &amp; A</span>
+      <h2>よくある質問</h2><div class="rule"></div>
+      <div class="qa">
+        <details><summary>本当に受講料は無料ですか？</summary><p>はい、研修の受講料は無料です（通常15万円）。ただし、当日Claude Proプラン（月払い・1か月分／月額約3,000円）への課金が必要です。これはご自身の負担になります。</p></details>
+        <details><summary>どんな人が対象ですか？</summary><p>インターンを志望する大学1・2年生が対象です。</p></details>
+        <details><summary>2日間とも参加する必要がありますか？</summary><p>はい。毎週土日の2日間（11:00〜18:00）で1セットです。両日ご参加ください。</p></details>
+        <details><summary>持ち物は何ですか？</summary><p>パソコンをお持ちください。</p></details>
+        <details><summary>インターン先はどう決まりますか？</summary><p>研修のあと、あなたのやりたいこと・興味をお聞きして、100社以上のリストから合う企業を探してご紹介します。ご紹介先・内容は、ご希望や状況により異なります。</p></details>
+        <details><summary>申し込み方法を教えてください。</summary><p>このページの「公式LINEから予約フォームへ」ボタンから公式LINEに進み、予約フォームでお申し込みください。</p></details>
       </div>
     </div>
   </section>
