@@ -104,6 +104,15 @@ h2{font-family:var(--head);font-size:1.6rem;font-weight:900;text-align:center;ma
 .step p{font-size:.9rem;color:var(--ink2);margin-top:2px}
 .arrow{text-align:center;color:var(--gold);line-height:1;font-size:.8rem}
 
+/* MOVIE */
+.movie{padding-bottom:0}
+.player{position:relative;border-radius:20px;overflow:hidden;background:#1b1617;box-shadow:0 0 0 1px var(--gold-soft),0 20px 44px rgba(36,31,32,.18)}
+.player video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.player button{position:absolute;inset:0;width:100%;border:0;background:rgba(27,22,23,.12);cursor:pointer}
+.player button::before{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;transform:translate(-50%,-50%);border-radius:50%;background:var(--grad);box-shadow:0 0 0 5px rgba(255,255,255,.85),0 12px 28px rgba(36,31,32,.35)}
+.player button::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff}
+.movie-note{text-align:center;margin-top:12px;font-size:.78rem;color:#6b6264}
+
 /* INFO */
 .card{background:var(--paper);border-radius:22px;padding:10px 22px;box-shadow:0 1px 0 rgba(201,161,90,.4),0 16px 36px rgba(36,31,32,.07)}
 table{width:100%;border-collapse:collapse}
@@ -217,7 +226,19 @@ footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:2
     </div>
   </section>
 
-  <section>
+  <section class="movie">
+    <div class="wrap">
+      <span class="eyebrow">Movie</span>
+      <h2>研修の様子</h2><div class="rule"></div>
+      <div class="player">
+        <video id="movie" src="training.mp4" poster="training.jpg" preload="none" playsinline width="1280" height="720"></video>
+        <button type="button" id="play" aria-label="研修の様子の映像を再生する"></button>
+      </div>
+      <p class="movie-note">約36秒・音が出ます</p>
+    </div>
+  </section>
+
+  <section class="info">
     <div class="wrap">
       <span class="eyebrow">Information</span>
       <h2>研修の開催情報</h2><div class="rule"></div>
@@ -268,6 +289,10 @@ footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:2
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+(function(){
+  var v=document.getElementById("movie"),b=document.getElementById("play");
+  b.addEventListener("click",function(){v.controls=true;b.hidden=true;v.play();});
+})();
 try{
   new QRCode(document.getElementById("qr"),{text:"https://line.me/R/ti/p/@834qpdjd",width:132,height:132});
 }catch(e){document.querySelector(".qr").style.display="none";}
