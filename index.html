@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>bONd｜AIスキルを学び、インターンへ！</title>
 <meta name="description" content="大学1・2年生向けAI研修（土日2日間・受講料無料）。自分でWebサイトやアプリが作れるようになり、インターンで企業とつながる新サービス。">
 <link rel="icon" type="image/webp" href="logo.webp">
@@ -84,7 +84,7 @@ h2{font-family:var(--head);font-size:1.6rem;font-weight:900;text-align:center;ma
 .list li::after{content:"";position:absolute;left:27px;top:calc(50% - 4px);width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 
 /* PARTNERS */
-.partners{padding-top:8px}
+.partners{padding-top:0}
 .pbox{position:relative;text-align:center;background:var(--paper);border-radius:26px;padding:34px 20px 30px;box-shadow:0 1px 0 rgba(201,161,90,.45),0 20px 44px rgba(36,31,32,.08);overflow:hidden}
 .pbox::before{content:"";position:absolute;inset:6px;border-radius:21px;border:1px solid rgba(201,161,90,.4);pointer-events:none}
 .pbox .lbl{font-family:var(--head);font-weight:700;letter-spacing:.12em;font-size:.95rem;color:var(--ink2)}
@@ -107,6 +107,10 @@ h2{font-family:var(--head);font-size:1.6rem;font-weight:900;text-align:center;ma
 .more{text-align:center;margin-top:28px}
 .more a{display:inline-block;color:#8c6a2c;font-family:var(--head);font-weight:700;font-size:.95rem;border:1px solid var(--gold);border-radius:999px;padding:12px 24px;text-decoration:none;background:#fff}
 
+.train{text-align:center}
+.train .price{margin-top:24px}
+.subhead{font-family:var(--head);font-weight:900;font-size:1.2rem;letter-spacing:.08em;margin:48px 0 16px}
+
 /* INFO */
 .card{background:var(--paper);border-radius:22px;padding:10px 22px;box-shadow:0 1px 0 rgba(201,161,90,.4),0 16px 36px rgba(36,31,32,.07)}
 table{width:100%;border-collapse:collapse}
@@ -124,6 +128,7 @@ td small{color:var(--ink2);font-size:.82rem}
 .qa summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:1.5rem;color:var(--gold);transition:transform .2s}
 .qa details[open] summary::after{content:"−"}
 .qa p{padding:0 20px 18px;font-size:.92rem;color:var(--ink2)}
+.qa p a{display:inline-block;margin-top:10px;color:#fff;font-family:var(--head);font-weight:700;text-decoration:none;padding:9px 20px;border-radius:999px;background:linear-gradient(95deg,#f58529,#dd2a7b 50%,#8134af)}
 
 /* BOTTOM */
 .bottom{position:relative;margin-top:24px;text-align:center;color:#fff;padding:64px 20px 72px;background:
@@ -133,13 +138,39 @@ td small{color:var(--ink2);font-size:.82rem}
 .bottom h2{color:#fff}
 .bottom p{color:rgba(255,255,255,.8);font-size:.92rem}
 .bottom .btn{background:var(--grad);box-shadow:0 14px 30px rgba(238,90,79,.4),inset 0 1px 0 rgba(255,255,255,.4)}
-.qr{display:inline-block;background:#fff;padding:12px;border-radius:18px;margin-top:26px;box-shadow:0 0 0 1px var(--gold);color:var(--ink2)}
-.qr-box{width:132px;height:132px}
-.qr small{display:block;font-size:.7rem;letter-spacing:.14em;margin-top:6px}
-.sns{margin-top:28px}
-.sns a{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;font-size:.95rem;letter-spacing:.08em;border:1px solid var(--gold);border-radius:999px;padding:12px 30px}
-.sns a::before{content:"";width:18px;height:18px;border-radius:6px;background:radial-gradient(circle at 50% 50%,transparent 3px,#fff 3px 5px,transparent 5px),radial-gradient(circle at 76% 24%,#fff 1.6px,transparent 2px),linear-gradient(45deg,#f9a13a,#e1306c 55%,#7b3fd1)}
+.sns{margin-top:36px}
+.sns p{font-family:var(--head);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.06em;margin-bottom:12px}
+.sns a{display:flex;align-items:center;justify-content:center;gap:12px;max-width:440px;margin:0 auto;color:#fff;text-decoration:none;font-family:var(--head);font-weight:900;font-size:1.2rem;letter-spacing:.08em;border-radius:999px;padding:19px 24px;background:linear-gradient(95deg,#f58529,#dd2a7b 50%,#8134af);border:2px solid #fff;box-shadow:0 12px 32px rgba(221,42,123,.5)}
+.sns a::before{content:"";width:28px;height:28px;border:2.5px solid #fff;border-radius:9px;background:radial-gradient(circle at 50% 50%,transparent 4.5px,#fff 5px 7px,transparent 7.5px),radial-gradient(circle at 76% 24%,#fff 2.2px,transparent 2.7px)}
 footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:22px 16px;font-size:.78rem;letter-spacing:.12em}
+
+/* PITCH + STICKY BUTTON */
+.pitch{max-width:480px;margin:8px auto 6px;padding:18px 12px 16px;background:#fff;border:1.5px solid var(--gold);border-radius:20px;box-shadow:0 10px 26px rgba(36,31,32,.07)}
+.pitch p{font-family:var(--head);font-weight:700;font-size:clamp(.92rem,4vw,1.08rem);line-height:1.9}
+.pitch em{font-style:normal;color:#e4463b}
+.nb{display:inline-block}
+.cap{font-family:var(--head);font-weight:900;font-size:1.1rem;background:linear-gradient(transparent 62%,#ffe58a 62%)}
+.cap b{color:var(--coral);font-size:1.4rem}
+.ast{color:#ffcf4a;font-size:1.25em;font-weight:900;margin-left:2px}
+.note .ast,.pitch small .ast{color:#e4463b;margin:0 2px 0 0}
+.free .ast{color:#e4463b}
+.pitch small{display:block;text-wrap:balance;margin-top:10px;font-size:.72rem;color:#6b6264}
+.fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,250,243,.94);box-shadow:0 -6px 20px rgba(36,31,32,.14)}
+.fixed-cta .btn{width:100%;max-width:440px;padding:13px 16px;font-size:.98rem;letter-spacing:.06em}
+.fixed-cta{transition:transform .25s,visibility .25s}
+.fixed-cta.off{transform:translateY(120%);visibility:hidden}
+footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+
+@media(max-width:479px){
+  .cta .btn,.fixed-cta .btn{font-size:.95rem;letter-spacing:.02em;padding-left:16px;padding-right:16px;gap:8px;white-space:nowrap}
+  .seat{letter-spacing:.02em;font-size:.84rem;padding-left:12px;padding-right:12px}
+}
+@media(max-width:479px){
+  .sns a{font-size:1.05rem;letter-spacing:.03em;gap:10px;padding:17px 12px;white-space:nowrap}
+  .skill,.seat,.pitch small,.note,.seat-note{text-wrap:balance;word-break:auto-phrase}
+  .skill{font-size:.92rem;letter-spacing:.02em;padding-left:14px;padding-right:14px}
+}
+@media(max-width:359px){.cta .btn,.fixed-cta .btn{font-size:.82rem}.sns a{font-size:.9rem}}
 
 @media(min-width:640px){
   section{padding:84px 0}
@@ -157,22 +188,10 @@ footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:2
     <div class="logo"><img src="logo.webp" alt="bONd Believe on Dream" width="150" height="150"></div>
     <div><span class="tag">大学1・2年生向け｜インターン志望の方へ</span></div>
     <h1>AIスキルを学び、<br><em>インターンへ！</em></h1>
-    <p class="lead">大学生を2日間で育て、希望に合わせて<br>上場企業や有名社長の会社などのインターン先をご紹介する新サービス<br><small style="font-size:.78rem">※必ずしもご希望通りの企業をご紹介できるとは限りません</small></p>
-    <span class="skill">自分で<em>Webサイト・アプリ</em>が作れるようになる</span>
-    <p class="beginner">AI未経験・パソコン初心者もOK</p>
-
-    <div class="price">
-      <div class="price-top">Special Offer</div>
-      <div class="price-lead">通常15万円のAI研修が、受講料無料</div>
-      <div class="price-row">
-        <div class="old"><small>通常</small><span>150,000<i>円</i></span></div>
-        <div class="to">▶</div>
-        <div class="new"><small>受講料</small><span>0<i>円</i></span><br><em>無料</em></div>
-      </div>
+    <div class="pitch">
+      <p><em>受講料無料のAI研修</em>で大学生を育て、<br>希望に合わせて<br>上場企業や有名社長の会社などの<br><em>インターン先をご紹介</em>する<br>新サービス</p>
+      <small>※必ずしもご希望通りの企業をご紹介できるとは限りません</small>
     </div>
-    <p class="note">※無料なのは受講料です。当日、Claude Proプラン（月払い・1か月分／月額約3,000円）への課金が必要です（ご自身の負担）。</p>
-    <p class="seat">各回 <b>5名まで</b>の少人数制｜毎週土日に開催</p>
-    <p class="seat-note">※定員が各回5名のため、参加できない場合があります</p>
     <div class="cta cta-near"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
   </div>
 </header>
@@ -186,26 +205,8 @@ footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:2
         <li>大学1・2年生で、インターンに挑戦したい</li>
         <li>就活やキャリアに役立つスキルを大学生のうちに身につけたい</li>
         <li>なかなか出会えない、知られざる業界・企業のインターンに挑戦したい</li>
-        <li>AIを使って、自分でWebサイトやアプリを作ってみたい</li>
+        <li>AIをもっと使いこなして、できることを増やしたい</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="partners">
-    <div class="wrap">
-      <span class="eyebrow">Internship Network</span>
-      <h2>紹介できるインターン先</h2><div class="rule"></div>
-      <div class="pbox">
-        <div class="lbl">インターン先リスト</div>
-        <div class="big">100<small>社以上</small></div>
-        <p class="sub">あなたの希望に合わせて、bONdが企業を探してご紹介します。</p>
-        <div class="chips">
-          <span>外資系企業のインターンも</span>
-          <span>上場企業</span>
-          <span>勤務内容もさまざま</span>
-        </div>
-        <p class="seat-note">※必ずしもご希望通りの企業をご紹介できるとは限りません</p>
-      </div>
     </div>
   </section>
 
@@ -220,25 +221,56 @@ footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:2
         <div class="arrow">▼</div>
         <div class="step"><div class="num">03</div><h3>インターンで企業とつながる</h3><p>外資系企業も含む100社以上のリストから、あなたに合う企業をご紹介。<br><small>※ご紹介まで、研修後2週間〜1か月ほどかかります</small></p></div>
       </div>
-      <p class="more"><a href="miraicamp/">AI研修をくわしく見る（bONd × MIRAI CAMP）→</a></p>
     </div>
   </section>
 
-  <section class="info">
+  <section class="info train">
     <div class="wrap">
-      <span class="eyebrow">Information</span>
-      <h2>研修の開催情報</h2><div class="rule"></div>
+      <span class="eyebrow">AI Training</span>
+      <h2>AI研修について詳しく</h2><div class="rule"></div>
+    <div><span class="skill"><span class="nb">自分で<em>Webサイト・アプリ</em>が</span><span class="nb">作れるようになる</span></span></div>
+    <p class="beginner">AI未経験・パソコン初心者もOK</p>
+
+    <div class="price">
+      <div class="price-top">Special Offer</div>
+      <div class="price-lead">通常15万円のAI研修が、受講料無料<b class="ast">※</b></div>
+      <div class="price-row">
+        <div class="old"><small>通常</small><span>150,000<i>円</i></span></div>
+        <div class="to">▶</div>
+        <div class="new"><small>受講料</small><span>0<i>円</i></span><br><em>無料</em></div>
+      </div>
+    </div>
+    <p class="note"><b class="ast">※</b>無料なのは受講料です。当日、Claude Proプラン（月払い・1か月分／月額約3,000円）への課金が必要です（ご自身の負担）。</p>
+      <h3 class="subhead">研修の開催情報</h3>
       <div class="card">
         <table>
           <tr><th>開催</th><td>毎週土日の2日間（土曜・日曜で1セット）</td></tr>
           <tr><th>時間</th><td>2日とも 11:00〜18:00</td></tr>
           <tr><th>場所</th><td>西新宿6-12-6<br><small>新宿駅から徒歩17分／西新宿駅から徒歩5分ほど</small></td></tr>
-          <tr><th>定員</th><td>各回5名まで<br><small>※定員が各回5名のため、参加できない場合があります</small></td></tr>
+          <tr><th>定員</th><td><span class="cap">各回 <b>5名まで</b></span><br><small>※定員が各回5名のため、参加できない場合があります</small></td></tr>
           <tr><th>持ち物</th><td>パソコン</td></tr>
-          <tr><th>ご注意</th><td><small>当日、Claude Proプラン（月払い・1か月分／月額約3,000円）への課金が必要です（ご自身の負担）。為替や税により金額は変わることがあります。研修の受講料とは別です。</small></td></tr>
           <tr><th>対象</th><td>インターンを志望する大学1・2年生</td></tr>
           <tr><th>受講料</th><td><s>通常15万円</s> → <span class="hl">無料</span><br><small>※Claude Proプラン（月払い・月額約3,000円）の課金は別途必要</small></td></tr>
         </table>
+      </div>
+      <p class="more"><a href="miraicamp/">AI研修をもっとくわしく<span class="nb">（bONd × MIRAI CAMP）→</span></a></p>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="wrap">
+      <span class="eyebrow">Internship Network</span>
+      <h2>インターン紹介について詳しく</h2><div class="rule"></div>
+      <div class="pbox">
+        <div class="lbl">紹介できるインターン先リスト</div>
+        <div class="big">100<small>社以上</small></div>
+        <p class="sub">あなたの希望に合わせて、bONdが企業を探してご紹介します。</p>
+        <div class="chips">
+          <span>外資系企業のインターンも</span>
+          <span>上場企業</span>
+          <span>勤務内容もさまざま</span>
+        </div>
+        <p class="seat-note">※ご紹介まで、研修後2週間〜1か月ほどかかります<br>※必ずしもご希望通りの企業をご紹介できるとは限りません</p>
       </div>
     </div>
   </section>
@@ -248,13 +280,11 @@ footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:2
       <span class="eyebrow">Q &amp; A</span>
       <h2>よくある質問</h2><div class="rule"></div>
       <div class="qa">
-        <details><summary>AI未経験でも大丈夫ですか？</summary><p>大丈夫です。AIを使ったことがなくても参加できます。</p></details>
         <details><summary>パソコンが苦手でも大丈夫ですか？</summary><p>大丈夫です。苦手な方もご参加ください。</p></details>
         <details><summary>2日間とも参加する必要がありますか？</summary><p>はい。毎週土日の2日間（11:00〜18:00）で1セットです。両日ご参加ください。</p></details>
         <details><summary>インターン先はどう決まりますか？</summary><p>アンケートであなたのやりたいこと・興味をお聞きして、100社以上のリストから合う企業を探してご紹介します。必ずしもご希望通りの企業をご紹介できるとは限りません。</p></details>
-        <details><summary>インターン先はいつ紹介されますか？</summary><p>研修後、ご紹介まで2週間から1か月ほどかかります。</p></details>
         <details><summary>日程の変更やキャンセルはできますか？</summary><p>はい、ご予約の日時まで変更・キャンセルができます。</p></details>
-        <details><summary>申し込み方法を教えてください。</summary><p>このページの「公式LINEから予約フォームへ」ボタンから公式LINEに進み、予約フォームでお申し込みください。</p></details>
+        <details><summary>質問がある場合はどうしたらいいですか？</summary><p>公式InstagramのDMにて、お気軽にご質問ください。<br><a href="https://www.instagram.com/bond.ai.student" target="_blank" rel="noopener">公式Instagramを開く →</a></p></details>
       </div>
     </div>
   </section>
@@ -267,19 +297,24 @@ footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:2
       <p class="seat seat-dark">各回 <b>5名まで</b>の少人数制｜毎週土日に開催</p>
       <p class="seat-note seat-note-dark">※定員が各回5名のため、参加できない場合があります</p>
       <div class="cta"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
-      <div class="qr"><div id="qr" class="qr-box"></div><small>QRコードからもOK</small></div>
-      <div class="sns"><a href="https://www.instagram.com/bond.ai.student" target="_blank" rel="noopener">公式Instagram</a></div>
+      <div class="sns"><p>最新情報はインスタで発信中！<br>ご質問はインスタのDMにて！</p><a href="https://www.instagram.com/bond.ai.student" target="_blank" rel="noopener">公式Instagramを見る</a></div>
     </div>
   </div>
 </main>
 
+<div class="fixed-cta"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
+
 <footer>運営：ZeRise　／　bONd（Believe on Dream）</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-try{
-  new QRCode(document.getElementById("qr"),{text:"https://line.me/R/ti/p/@834qpdjd",width:132,height:132});
-}catch(e){document.querySelector(".qr").style.display="none";}
+// 最初の予約ボタンが画面の上に消えたら、下の固定ボタンを出す
+(function(){
+  var first=document.querySelector(".cta-near"),bar=document.querySelector(".fixed-cta");
+  function update(){bar.classList.toggle("off",first.getBoundingClientRect().bottom>0);}
+  addEventListener("scroll",update,{passive:true});
+  addEventListener("resize",update);
+  update();
+})();
 </script>
 </body>
 </html>
