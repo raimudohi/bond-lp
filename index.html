@@ -9,311 +9,345 @@
 <link rel="apple-touch-icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --coral:#ee5a4f; --orange:#f59a2b; --green:#3f9d4a; --lime:#e3f08a;
-  --gold:#c9a15a; --gold-soft:#e8d3a5;
-  --ink:#241f20; --ink2:#4a4244; --cream:#fffaf3; --paper:#ffffff; --blush:#fff1e6;
-  --grad:linear-gradient(120deg,var(--coral),var(--orange));
-  --head:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
-  --body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
-  --serif:"Cormorant Garamond","Times New Roman",serif;
+  --bg:#0e0c0d; --bg2:#161213; --line:rgba(255,255,255,.16);
+  --o:#ff8a1f; --c:#f0524a; --text:#f4efe9; --sub:rgba(244,239,233,.72);
+  --jp:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --en:"Montserrat","Noto Sans JP",sans-serif;
+  --in:min(1120px,calc(100% - 40px));
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.85;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
-.wrap{max-width:720px;margin:0 auto;padding:0 20px}
-section{padding:64px 0}
-.eyebrow{display:block;text-align:center;font-family:var(--serif);font-size:.95rem;font-weight:600;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
-h2{font-family:var(--head);font-size:1.6rem;font-weight:900;text-align:center;margin:2px 0 14px;letter-spacing:.06em}
-.rule{width:56px;height:2px;margin:0 auto 32px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--jp);background:var(--bg);color:var(--text);line-height:1.85;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.in{width:var(--in);margin:0 auto}
+section{position:relative;overflow-x:clip;padding:clamp(72px,12vw,150px) 0}
+.eyebrow{display:block;font-family:var(--en);font-weight:800;font-size:.78rem;letter-spacing:.4em;color:var(--o);text-transform:uppercase;margin-bottom:14px}
+.h2{display:inline-block;position:relative;font-weight:900;font-size:clamp(1.5rem,4.6vw,2.6rem);line-height:1.4;padding:.35em 1.1em;margin-bottom:clamp(36px,6vw,64px)}
+.h2::before,.h2::after{content:"";position:absolute;top:0;bottom:0;width:14px;border:2px solid var(--o)}
+.h2::before{left:0;border-right:0}.h2::after{right:0;border-left:0}
+.center{text-align:center}
 
-/* HERO */
-.hero{position:relative;text-align:center;padding:36px 0 64px;overflow:hidden;background:
-  radial-gradient(520px 320px at 100% -5%,rgba(245,154,43,.22),transparent 70%),
-  radial-gradient(460px 320px at -10% 0%,rgba(238,90,79,.16),transparent 70%),
-  var(--cream)}
-.logo{margin-bottom:22px}
-.logo img{width:150px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 20px rgba(36,31,32,.15))}
-.tag{display:inline-block;border:1px solid var(--gold);color:#8c6a2c;background:rgba(255,255,255,.7);border-radius:999px;padding:5px 20px;font-size:.82rem;font-weight:500;letter-spacing:.16em}
-.hero h1{font-family:var(--head);font-weight:900;font-size:clamp(2.1rem,9.2vw,3.3rem);line-height:1.32;margin:22px 0 18px;letter-spacing:.05em}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--ink2);font-size:.95rem;margin-bottom:20px}
-.skill{display:inline-block;font-family:var(--head);font-weight:700;font-size:1rem;padding:8px 22px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--gold-soft),0 8px 22px rgba(201,161,90,.18)}
-.skill em{font-style:normal;color:var(--coral)}
+/* ---------- scroll reveal ---------- */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.on{opacity:1;transform:none}
+.js .rv-l{transform:translateX(-48px)}.js .rv-r{transform:translateX(48px)}
 
-.beginner{margin-top:12px;font-size:.88rem;font-weight:500;letter-spacing:.14em;color:#8c6a2c}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;color:#fff;font-weight:900;font-size:1.05rem;letter-spacing:.1em;padding:20px 44px;background:linear-gradient(100deg,var(--c),var(--o));position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::before{transform:translateX(120%)}
+.btn:hover{transform:translateY(-3px)}
+.btn::after{content:"→";font-family:var(--en);font-weight:800;transition:transform .25s}
+.btn:hover::after{transform:translateX(6px)}
 
-.seat{display:inline-block;margin-top:20px;padding:6px 18px;border-radius:999px;font-family:var(--head);font-weight:700;font-size:.92rem;letter-spacing:.08em;background:#fff;box-shadow:0 0 0 1px var(--gold-soft)}
-.seat b{color:var(--coral);font-size:1.15rem}
-.seat-dark{background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(232,211,165,.6);color:#fff;margin-top:16px}
-.seat-dark b{color:#ffd58a}
-.cta-near{margin-top:16px}
-.pbox .seat-note{margin-top:16px}
-.seat-note{margin-top:8px;font-size:.76rem;color:#6b6264}
-.bottom .seat-note-dark{color:rgba(255,255,255,.75);font-size:.76rem}
-
-/* PRICE */
-.price{position:relative;margin:34px auto 0;max-width:520px;border-radius:28px;padding:28px 20px 26px;color:#fff;background:linear-gradient(155deg,#2b2325 0%,#1b1617 100%);box-shadow:0 24px 50px rgba(36,31,32,.28);overflow:hidden}
-.price::before{content:"";position:absolute;inset:6px;border-radius:23px;border:1px solid rgba(201,161,90,.55);pointer-events:none}
-.price::after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;background:radial-gradient(circle,rgba(245,154,43,.35),transparent 65%)}
-.price-top{position:relative;z-index:1;font-family:var(--serif);letter-spacing:.3em;color:var(--gold-soft);font-size:.85rem;text-transform:uppercase}
-.price-lead{position:relative;z-index:1;font-family:var(--head);font-weight:700;margin:6px 0 10px;font-size:1rem}
-.price-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px}
-.old{color:rgba(255,255,255,.6)}
-.old small,.new small{display:block;font-size:.72rem;letter-spacing:.2em}
-.old span{font-family:var(--serif);font-size:1.7rem;font-weight:600;text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2px}
-.old i,.new i{font-style:normal;font-family:var(--head);font-size:.9rem;margin-left:2px}
-.to{color:var(--gold);font-size:1.4rem}
-.new span{font-family:var(--serif);font-size:5.6rem;font-weight:700;line-height:.95;background:linear-gradient(180deg,#ffe3a6,#f5a53a 55%,#ee5a4f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.new i{font-size:1.5rem;color:#ffd58a}
-.new em{display:inline-block;font-style:normal;font-family:var(--head);font-weight:900;font-size:.95rem;letter-spacing:.2em;color:var(--ink);background:linear-gradient(120deg,#ffe3a6,#f5b64a);border-radius:999px;padding:1px 18px;margin-top:6px}
-.note{font-size:.76rem;color:#6b6264;margin-top:16px;line-height:1.7}
-
-/* BUTTON */
-.cta{margin-top:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--head);font-weight:900;font-size:1.05rem;letter-spacing:.1em;border-radius:999px;padding:17px 40px;background:linear-gradient(120deg,#38a15a,#2e8b4a);box-shadow:0 12px 26px rgba(46,139,74,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(46,139,74,.4),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn::after{content:"→";font-family:var(--serif);font-size:1.3rem;font-weight:700}
-
-/* POINTS */
-.list{list-style:none;display:grid;gap:12px}
-.list li{position:relative;background:var(--paper);border-radius:16px;padding:16px 18px 16px 58px;font-weight:500;box-shadow:0 1px 0 rgba(201,161,90,.35),0 10px 24px rgba(36,31,32,.05)}
-.list li::before{content:"";position:absolute;left:20px;top:50%;width:20px;height:20px;transform:translateY(-50%);border-radius:50%;background:var(--grad)}
-.list li::after{content:"";position:absolute;left:27px;top:calc(50% - 4px);width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-
-/* PARTNERS */
-.partners{padding-top:0}
-.pbox{position:relative;text-align:center;background:var(--paper);border-radius:26px;padding:34px 20px 30px;box-shadow:0 1px 0 rgba(201,161,90,.45),0 20px 44px rgba(36,31,32,.08);overflow:hidden}
-.pbox::before{content:"";position:absolute;inset:6px;border-radius:21px;border:1px solid rgba(201,161,90,.4);pointer-events:none}
-.pbox .lbl{font-family:var(--head);font-weight:700;letter-spacing:.12em;font-size:.95rem;color:var(--ink2)}
-.big{font-family:var(--serif);font-weight:700;line-height:1;font-size:6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 2px}
-.big small{font-family:var(--head);font-size:1.5rem;font-weight:900;margin-left:4px;background:none;color:var(--coral);-webkit-text-fill-color:var(--coral)}
-.pbox p.sub{font-size:.92rem;color:var(--ink2);margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.chips span{font-family:var(--head);font-weight:700;font-size:.9rem;padding:8px 18px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--gold-soft)}
-.chips span.hot{color:#fff;background:var(--grad);box-shadow:0 8px 18px rgba(238,90,79,.3)}
-
-/* FLOW */
-.flow{background:linear-gradient(180deg,var(--blush),#fff7ee)}
-.steps{display:grid;gap:14px}
-.step{position:relative;background:var(--paper);border-radius:20px;padding:22px 22px 22px 84px;box-shadow:0 1px 0 rgba(201,161,90,.35),0 12px 28px rgba(36,31,32,.06)}
-.num{position:absolute;left:22px;top:14px;font-family:var(--serif);font-size:3.4rem;font-weight:700;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3{font-family:var(--head);font-size:1.08rem;font-weight:900;letter-spacing:.06em}
-.step p{font-size:.9rem;color:var(--ink2);margin-top:2px}
-.arrow{text-align:center;color:var(--gold);line-height:1;font-size:.8rem}
-
-.more{text-align:center;margin-top:28px}
-.more a{display:inline-block;color:#8c6a2c;font-family:var(--head);font-weight:700;font-size:.95rem;border:1px solid var(--gold);border-radius:999px;padding:12px 24px;text-decoration:none;background:#fff}
-
-.train{text-align:center}
-.train .price{margin-top:24px}
-.subhead{font-family:var(--head);font-weight:900;font-size:1.2rem;letter-spacing:.08em;margin:48px 0 16px}
-
-/* INFO */
-.card{background:var(--paper);border-radius:22px;padding:10px 22px;box-shadow:0 1px 0 rgba(201,161,90,.4),0 16px 36px rgba(36,31,32,.07)}
-table{width:100%;border-collapse:collapse}
-th,td{padding:16px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #f0e4cf}
-th{width:6.2em;font-family:var(--head);font-weight:700;font-size:.88rem;letter-spacing:.14em;color:#a07a30;white-space:nowrap}
-tr:last-child th,tr:last-child td{border-bottom:0}
-td small{color:var(--ink2);font-size:.82rem}
-.hl{font-family:var(--head);font-weight:900;color:var(--coral);font-size:1.25rem}
-
-/* FAQ */
-.qa{display:grid;gap:10px}
-.qa details{background:var(--paper);border-radius:16px;box-shadow:0 1px 0 rgba(201,161,90,.35),0 10px 24px rgba(36,31,32,.05);overflow:hidden}
-.qa summary{list-style:none;cursor:pointer;padding:16px 48px 16px 20px;position:relative;font-family:var(--head);font-weight:700}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:1.5rem;color:var(--gold);transition:transform .2s}
-.qa details[open] summary::after{content:"−"}
-.qa p{padding:0 20px 18px;font-size:.92rem;color:var(--ink2)}
-.qa p a{display:inline-block;margin-top:10px;color:#fff;font-family:var(--head);font-weight:700;text-decoration:none;padding:9px 20px;border-radius:999px;background:linear-gradient(95deg,#f58529,#dd2a7b 50%,#8134af)}
-
-/* BOTTOM */
-.bottom{position:relative;margin-top:24px;text-align:center;color:#fff;padding:64px 20px 72px;background:
-  radial-gradient(400px 260px at 90% 0,rgba(245,154,43,.4),transparent 70%),
-  linear-gradient(155deg,#2b2325,#1b1617);border-radius:36px 36px 0 0}
-.bottom .eyebrow{color:var(--gold-soft)}
-.bottom h2{color:#fff}
-.bottom p{color:rgba(255,255,255,.8);font-size:.92rem}
-.bottom .btn{background:var(--grad);box-shadow:0 14px 30px rgba(238,90,79,.4),inset 0 1px 0 rgba(255,255,255,.4)}
-.sns{margin-top:36px}
-.sns p{font-family:var(--head);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.06em;margin-bottom:12px}
-.sns a{display:flex;align-items:center;justify-content:center;gap:12px;max-width:440px;margin:0 auto;color:#fff;text-decoration:none;font-family:var(--head);font-weight:900;font-size:1.2rem;letter-spacing:.08em;border-radius:999px;padding:19px 24px;background:linear-gradient(95deg,#f58529,#dd2a7b 50%,#8134af);border:2px solid #fff;box-shadow:0 12px 32px rgba(221,42,123,.5)}
-.sns a::before{content:"";width:28px;height:28px;border:2.5px solid #fff;border-radius:9px;background:radial-gradient(circle at 50% 50%,transparent 4.5px,#fff 5px 7px,transparent 7.5px),radial-gradient(circle at 76% 24%,#fff 2.2px,transparent 2.7px)}
-footer{background:#141011;color:rgba(255,255,255,.6);text-align:center;padding:22px 16px;font-size:.78rem;letter-spacing:.12em}
-
-/* PITCH + STICKY BUTTON */
-.pitch{max-width:480px;margin:8px auto 6px;padding:18px 12px 16px;background:#fff;border:1.5px solid var(--gold);border-radius:20px;box-shadow:0 10px 26px rgba(36,31,32,.07)}
-.pitch p{font-family:var(--head);font-weight:700;font-size:clamp(.92rem,4vw,1.08rem);line-height:1.9}
-.pitch em{font-style:normal;color:#e4463b}
+/* ---------- HERO ---------- */
+.hero{contain:paint;min-height:100svh;display:flex;align-items:center;padding:110px 0 90px;overflow:hidden;isolation:isolate}
+.hero .glow{position:absolute;z-index:-1;border-radius:50%;will-change:transform}
+.g1{width:60vmax;height:60vmax;right:-20vmax;top:-18vmax;background:radial-gradient(circle,rgba(255,138,31,.55),transparent 65%);animation:drift1 16s ease-in-out infinite alternate}
+.g2{width:50vmax;height:50vmax;left:-22vmax;bottom:-22vmax;background:radial-gradient(circle,rgba(240,82,74,.45),transparent 65%);animation:drift2 19s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-8vmax,10vmax) scale(1.1)}}
+@keyframes drift2{to{transform:translate(12vmax,-8vmax) scale(1.15)}}
+.grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.35;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+.brand{position:absolute;left:0;right:0;top:0;z-index:60;padding:16px max(20px,3vw);display:flex;align-items:center;gap:12px;pointer-events:none}
+.brand img{width:54px;height:54px;border-radius:50%;background:#fff;pointer-events:auto}
+.brand span{font-family:var(--en);font-weight:800;letter-spacing:.2em;font-size:.8rem;color:var(--sub)}
+.tag{display:inline-block;border-left:3px solid var(--o);padding:2px 14px;font-weight:700;font-size:.86rem;letter-spacing:.18em;color:var(--sub);margin-bottom:26px}
+h1{font-weight:900;font-size:clamp(2.5rem,9.4vw,6.6rem);line-height:1.18;letter-spacing:.02em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln>span{display:block;transform:translateY(110%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .ln:nth-child(2)>span{animation-delay:.18s}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--o),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{to{transform:none}}
 .nb{display:inline-block}
-.cap{font-family:var(--head);font-weight:900;font-size:1.1rem;background:linear-gradient(transparent 62%,#ffe58a 62%)}
-.cap b{color:var(--coral);font-size:1.4rem}
-.ast{color:#ffcf4a;font-size:1.25em;font-weight:900;margin-left:2px}
-.note .ast,.pitch small .ast{color:#e4463b;margin:0 2px 0 0}
-.free .ast{color:#e4463b}
-.pitch small{display:block;text-wrap:balance;margin-top:10px;font-size:.72rem;color:#6b6264}
-.fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,250,243,.94);box-shadow:0 -6px 20px rgba(36,31,32,.14)}
-.fixed-cta .btn{width:100%;max-width:440px;padding:13px 16px;font-size:.98rem;letter-spacing:.06em}
-.fixed-cta{transition:transform .25s,visibility .25s}
+.pitch{margin-top:clamp(26px,4vw,46px);max-width:640px;border-left:1px solid var(--line);padding-left:22px;opacity:0;animation:fade 1s .7s forwards}
+.pitch p{text-wrap:balance;font-weight:700;font-size:clamp(1rem,2.6vw,1.3rem);line-height:2}
+.pitch em{font-style:normal;color:var(--o)}
+.pitch small{display:block;margin-top:10px;font-size:.76rem;color:var(--sub);font-weight:400}
+.hero .btn-wrap{margin-top:clamp(28px,4vw,44px);opacity:0;animation:fade 1s .95s forwards}
+@keyframes fade{to{opacity:1}}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--en);font-size:.66rem;letter-spacing:.4em;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll i{display:block;width:1px;height:46px;background:linear-gradient(var(--o),transparent);animation:line 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes line{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- marquee ---------- */
+.marq{contain:paint;border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marq div{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq span{font-family:var(--en);font-weight:900;font-size:clamp(1rem,2.4vw,1.5rem);letter-spacing:.2em;padding:0 28px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5);white-space:nowrap}
+.marq span:nth-child(even){color:var(--o);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- RECOMMEND ---------- */
+.reco ul{list-style:none;border-top:1px solid var(--line)}
+.reco li{display:flex;gap:clamp(16px,4vw,40px);align-items:baseline;padding:clamp(20px,3vw,34px) 0;border-bottom:1px solid var(--line);font-weight:700;font-size:clamp(1.02rem,2.6vw,1.6rem);line-height:1.6;transition:padding-left .35s,color .35s}
+.reco li:hover{padding-left:14px;color:var(--o)}
+.reco li b{font-family:var(--en);font-weight:900;color:var(--o);font-size:.8em;letter-spacing:.1em}
+
+/* ---------- FLOW ---------- */
+.flow{background:var(--bg2)}
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,56px);align-items:start}
+.step .n{font-family:var(--en);font-weight:900;font-size:clamp(3.4rem,11vw,7rem);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--o);transition:color .5s}
+.step:hover .n{color:var(--o)}
+.step h3{font-weight:900;font-size:clamp(1.2rem,3vw,1.9rem);line-height:1.5;margin-bottom:6px}
+.step p{color:var(--sub);font-size:clamp(.9rem,1.8vw,1.05rem)}
+.step small{display:block;margin-top:6px;font-size:.8rem;color:var(--o)}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr);border-top:0;gap:28px}.step{display:block;border:1px solid var(--line);padding:36px 30px;background:rgba(255,255,255,.02);transition:transform .4s,border-color .4s}.step:hover{transform:translateY(-8px);border-color:var(--o)}.step .n{display:block;margin-bottom:22px}}
+
+/* ---------- TRAINING ---------- */
+.train .lead{font-weight:900;font-size:clamp(1.4rem,4.4vw,2.8rem);line-height:1.5;margin-bottom:12px}
+.train .lead em{font-style:normal;color:var(--o)}
+.train .beginner{color:var(--sub);font-weight:500;margin-bottom:clamp(36px,6vw,64px)}
+.offer{display:grid;gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:clamp(40px,6vw,72px)}
+.price{border:1px solid var(--o);padding:clamp(26px,5vw,52px);position:relative;background:linear-gradient(160deg,rgba(255,138,31,.14),rgba(240,82,74,.05))}
+.price::before,.price::after{content:"";position:absolute;width:26px;height:26px;border:3px solid var(--o)}
+.price::before{left:-3px;top:-3px;border-right:0;border-bottom:0}.price::after{right:-3px;bottom:-3px;border-left:0;border-top:0}
+.price .t{font-weight:700;color:var(--sub)}
+.price .row{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:10px 0}
+.price .old{font-family:var(--en);font-weight:800;font-size:clamp(1.2rem,3vw,1.8rem);text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:3px;color:var(--sub)}
+.price .arrow{color:var(--o);font-size:1.4rem}
+.price .zero{font-family:var(--en);font-weight:900;font-size:clamp(5rem,20vw,10rem);line-height:1;background:linear-gradient(180deg,#ffd08a,var(--o) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.price .zero small{font-family:var(--jp);font-size:.28em;color:var(--o);-webkit-text-fill-color:var(--o);margin-left:6px}
+.price .free{display:inline-block;font-weight:900;letter-spacing:.2em;background:var(--o);color:#1a1210;padding:2px 22px}
+.ast{color:var(--o);font-weight:900}
+.note{font-size:.82rem;color:var(--sub);margin-top:16px;line-height:1.8}
+.note .ast{margin-right:3px}
+.skillbox{font-weight:900;font-size:clamp(1.1rem,3vw,1.6rem);line-height:1.7}
+.skillbox em{font-style:normal;color:var(--o)}
+@media(min-width:900px){.offer{grid-template-columns:1fr 1.1fr}}
+.subhead{font-weight:900;font-size:clamp(1.2rem,3vw,1.7rem);margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.subhead::after{content:"";height:1px;background:var(--line);flex:1}
+table{width:100%;border-collapse:collapse}
+th,td{padding:clamp(14px,2vw,22px) 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{width:6.5em;color:var(--o);font-weight:700;white-space:nowrap;letter-spacing:.14em;font-size:.9rem}
+td small{display:block;color:var(--sub);font-size:.82rem}
+.cap{font-weight:900;font-size:1.15rem}
+.cap b{color:var(--o);font-size:1.6em;font-family:var(--en)}
+.hl{color:var(--o);font-weight:900;font-size:1.2em}
+.more{margin-top:44px}
+.more a{display:inline-block;text-decoration:none;font-weight:700;border:1px solid var(--o);color:var(--o);padding:16px 30px;transition:background .3s,color .3s}
+.more a:hover{background:var(--o);color:#1a1210}
+.nb{display:inline-block}
+
+/* ---------- INTERNSHIP ---------- */
+.intern{background:linear-gradient(120deg,var(--c),var(--o));color:#1a1210;overflow:hidden}
+.intern .eyebrow{color:#1a1210}
+.intern .h2::before,.intern .h2::after{border-color:#1a1210}
+.intern .lbl{font-weight:900;font-size:clamp(1rem,2.6vw,1.4rem)}
+.big{font-family:var(--en);font-weight:900;font-size:clamp(5.5rem,26vw,17rem);line-height:.95;letter-spacing:-.02em;display:flex;align-items:baseline;gap:.05em;flex-wrap:wrap}
+.big small{font-family:var(--jp);font-weight:900;font-size:.22em;letter-spacing:.1em}
+.intern .sub{font-weight:700;font-size:clamp(1rem,2.4vw,1.35rem);margin:10px 0 28px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:2px solid #1a1210;font-weight:900;padding:8px 20px;font-size:.95rem;transition:background .3s,color .3s}
+.chips span:hover{background:#1a1210;color:#fff}
+.intern .note{color:rgba(26,18,16,.82);font-weight:500;margin-top:32px}
+
+/* ---------- FAQ ---------- */
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;padding:clamp(18px,3vw,28px) 54px clamp(18px,3vw,28px) 0;position:relative;font-weight:700;font-size:clamp(1rem,2.4vw,1.25rem)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--en);font-size:1.8rem;color:var(--o);transition:transform .3s}
+.qa details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.qa p{padding:0 0 26px;color:var(--sub)}
+.qa p a{display:inline-block;margin-top:12px;text-decoration:none;font-weight:700;color:#fff;padding:11px 24px;background:linear-gradient(95deg,#f58529,#dd2a7b 50%,#8134af)}
+
+/* ---------- CONTACT ---------- */
+.contact{text-align:center;background:var(--bg2);border-top:1px solid var(--line)}
+.contact .h2{margin-bottom:20px}
+.contact p.s{color:var(--sub)}
+.seat{display:inline-block;margin:26px 0 8px;border:1px solid var(--line);padding:10px 26px;font-weight:700}
+.seat b{color:var(--o);font-size:1.4em;font-family:var(--en)}
+.contact .btn-wrap{margin-top:26px}
+.sns{margin-top:clamp(44px,7vw,80px)}
+.sns p{font-weight:700;margin-bottom:16px}
+.sns a{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:#fff;font-weight:900;font-size:1.1rem;padding:18px 36px;background:linear-gradient(95deg,#f58529,#dd2a7b 50%,#8134af);transition:transform .25s}
+.sns a:hover{transform:translateY(-3px)}
+.sns a::before{content:"";width:26px;height:26px;border:2.5px solid #fff;border-radius:8px;background:radial-gradient(circle at 50% 50%,transparent 4px,#fff 4.5px 6.5px,transparent 7px),radial-gradient(circle at 76% 24%,#fff 2px,transparent 2.5px)}
+footer{padding:26px 16px calc(110px + env(safe-area-inset-bottom));text-align:center;font-size:.78rem;letter-spacing:.14em;color:var(--sub);border-top:1px solid var(--line)}
+
+/* ---------- sticky CTA ---------- */
+.fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;background:rgba(14,12,13,.96);border-top:1px solid var(--line);transition:transform .35s,visibility .35s}
+.paused .glow,.paused .scroll i,.marq.paused div{animation-play-state:paused}
 .fixed-cta.off{transform:translateY(120%);visibility:hidden}
-footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.fixed-cta .btn{width:100%;max-width:460px;padding:15px 20px;font-size:1rem;white-space:nowrap}
 
-@media(max-width:479px){
-  .cta .btn,.fixed-cta .btn{font-size:.95rem;letter-spacing:.02em;padding-left:16px;padding-right:16px;gap:8px;white-space:nowrap}
-  .seat{letter-spacing:.02em;font-size:.84rem;padding-left:12px;padding-right:12px}
+@media(min-width:900px){
+  .hero .in{display:grid;grid-template-columns:1.3fr 1fr;column-gap:64px;align-items:end}
+  .hero .tag{grid-column:1/-1;justify-self:start}
+  .hero h1{grid-column:1;grid-row:2/4;align-self:center;font-size:clamp(2.8rem,5.2vw,4.8rem)}
+  .hero .pitch{grid-column:2;min-width:0;grid-row:2;margin-top:0}
+  .hero .btn-wrap{grid-column:2;grid-row:3;margin-top:28px}
+  .hero .btn{white-space:nowrap;padding-left:28px;padding-right:28px;letter-spacing:.05em}
 }
+@media(max-height:860px){.scroll{display:none}}
 @media(max-width:479px){
-  .sns a{font-size:1.05rem;letter-spacing:.03em;gap:10px;padding:17px 12px;white-space:nowrap}
-  .skill,.seat,.pitch small,.note,.seat-note{text-wrap:balance;word-break:auto-phrase}
-  .skill{font-size:.92rem;letter-spacing:.02em;padding-left:14px;padding-right:14px}
+  .btn{padding-left:20px;padding-right:20px;letter-spacing:.04em;font-size:.98rem;white-space:nowrap}
+  .sns a{font-size:1rem;padding:16px 18px;white-space:nowrap}
+  .brand span{display:none}
+  .tag{font-size:.78rem;letter-spacing:.06em}
 }
-@media(max-width:359px){.cta .btn,.fixed-cta .btn{font-size:.82rem}.sns a{font-size:.9rem}}
-
-@media(min-width:640px){
-  section{padding:84px 0}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .step{padding:70px 18px 24px;text-align:center}
-  .num{left:50%;top:14px;transform:translateX(-50%)}
-  .arrow{display:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  h1 .ln>span{transform:none}.pitch,.hero .btn-wrap{opacity:1}
 }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
+<div class="brand"><img src="logo.webp" alt="bONd Believe on Dream" width="54" height="54"><span>bONd</span></div>
+
 <header class="hero">
-  <div class="wrap">
-    <div class="logo"><img src="logo.webp" alt="bONd Believe on Dream" width="150" height="150"></div>
-    <div><span class="tag">大学1・2年生向け｜インターン志望の方へ</span></div>
-    <h1>AIスキルを学び、<br><em>インターンへ！</em></h1>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>
+  <div class="in">
+    <span class="tag">大学1・2年生向け｜インターン志望の方へ</span>
+    <h1><span class="ln"><span>AIスキルを学び、</span></span><span class="ln"><span><em>インターンへ！</em></span></span></h1>
     <div class="pitch">
-      <p><em>受講料無料のAI研修</em>で大学生を育て、<br>希望に合わせて<br>上場企業や有名社長の会社などの<br><em>インターン先をご紹介</em>する<br>新サービス</p>
+      <p><span class="nb"><em>受講料無料のAI研修</em>で</span><span class="nb">大学生を育て、</span><br><span class="nb">希望に合わせて</span><br><span class="nb">上場企業や有名社長の</span><span class="nb">会社などの</span><br><span class="nb"><em>インターン先を</em></span><span class="nb"><em>ご紹介</em>する</span><br>新サービス</p>
       <small>※必ずしもご希望通りの企業をご紹介できるとは限りません</small>
     </div>
-    <div class="cta cta-near"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
+    <div class="btn-wrap cta-near"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
   </div>
+  <div class="scroll">SCROLL<i></i></div>
 </header>
 
+<div class="marq" aria-hidden="true"><div>
+  <span>AI TRAINING</span><span>×</span><span>INTERNSHIP</span><span>◆</span><span>FREE</span><span>×</span><span>BELIEVE ON DREAM</span><span>◆</span>
+  <span>AI TRAINING</span><span>×</span><span>INTERNSHIP</span><span>◆</span><span>FREE</span><span>×</span><span>BELIEVE ON DREAM</span><span>◆</span>
+</div></div>
+
 <main>
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">Recommended</span>
-      <h2>こんな人におすすめ</h2><div class="rule"></div>
-      <ul class="list">
-        <li>大学1・2年生で、インターンに挑戦したい</li>
-        <li>就活やキャリアに役立つスキルを大学生のうちに身につけたい</li>
-        <li>なかなか出会えない、知られざる業界・企業のインターンに挑戦したい</li>
-        <li>AIをもっと使いこなして、できることを増やしたい</li>
-      </ul>
-    </div>
-  </section>
+<section class="reco">
+  <div class="in">
+    <div class="rv"><span class="eyebrow">Recommended</span><h2 class="h2">こんな人におすすめ</h2></div>
+    <ul>
+      <li class="rv"><b>01</b>大学1・2年生で、インターンに挑戦したい</li>
+      <li class="rv" style="--d:.08s"><b>02</b>就活やキャリアに役立つスキルを大学生のうちに身につけたい</li>
+      <li class="rv" style="--d:.16s"><b>03</b>なかなか出会えない、知られざる業界・企業のインターンに挑戦したい</li>
+      <li class="rv" style="--d:.24s"><b>04</b>AIをもっと使いこなして、できることを増やしたい</li>
+    </ul>
+  </div>
+</section>
 
-  <section class="flow">
-    <div class="wrap">
-      <span class="eyebrow">Flow</span>
-      <h2>参加の流れ</h2><div class="rule"></div>
-      <div class="steps">
-        <div class="step"><div class="num">01</div><h3>アンケートで要望をヒアリング</h3><p>アンケートであなたのやりたいこと・興味を聞いて、合う企業を探します。</p></div>
-        <div class="arrow">▼</div>
-        <div class="step"><div class="num">02</div><h3>AI研修（土日2日間）</h3><p>AIスキルを学び、自分でWebサイトやアプリを作れるように。</p></div>
-        <div class="arrow">▼</div>
-        <div class="step"><div class="num">03</div><h3>インターンで企業とつながる</h3><p>外資系企業も含む100社以上のリストから、あなたに合う企業をご紹介。<br><small>※ご紹介まで、研修後2週間〜1か月ほどかかります</small></p></div>
+<section class="flow">
+  <div class="in">
+    <div class="rv"><span class="eyebrow">Flow</span><h2 class="h2">参加の流れ</h2></div>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><div><h3>アンケートで要望をヒアリング</h3><p>アンケートであなたのやりたいこと・興味を聞いて、合う企業を探します。</p></div></div>
+      <div class="step rv" style="--d:.12s"><div class="n">02</div><div><h3>AI研修（土日2日間）</h3><p>AIを使って、自分でWebサイトやアプリを作れるようになる研修です。</p></div></div>
+      <div class="step rv" style="--d:.24s"><div class="n">03</div><div><h3>インターンで企業とつながる</h3><p>外資系企業も含む100社以上のリストから、あなたに合う企業をご紹介。<small>※ご紹介まで、研修後2週間〜1か月ほどかかります</small></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="train">
+  <div class="in">
+    <div class="rv"><span class="eyebrow">AI Training</span><h2 class="h2">AI研修について詳しく</h2></div>
+    <p class="lead rv">自分で<em>Webサイト・アプリ</em>が<br class="sp"><span class="nb">作れるようになる</span></p>
+    <p class="beginner rv">AI未経験・パソコン初心者もOK</p>
+
+    <div class="offer">
+      <div class="price rv rv-l">
+        <div class="t">通常15万円のAI研修が、受講料無料<span class="ast">※</span></div>
+        <div class="row"><span class="old">150,000円</span><span class="arrow">▶</span></div>
+        <div class="zero"><span data-count="0">0</span><small>円</small></div>
+        <span class="free">無料</span>
+        <p class="note"><span class="ast">※</span>無料なのは受講料です。当日、Claude Proプラン（月払い・1か月分／月額約3,000円）への課金が必要です（ご自身の負担）。</p>
       </div>
-    </div>
-  </section>
-
-  <section class="info train">
-    <div class="wrap">
-      <span class="eyebrow">AI Training</span>
-      <h2>AI研修について詳しく</h2><div class="rule"></div>
-    <div><span class="skill"><span class="nb">自分で<em>Webサイト・アプリ</em>が</span><span class="nb">作れるようになる</span></span></div>
-    <p class="beginner">AI未経験・パソコン初心者もOK</p>
-
-    <div class="price">
-      <div class="price-top">Special Offer</div>
-      <div class="price-lead">通常15万円のAI研修が、受講料無料<b class="ast">※</b></div>
-      <div class="price-row">
-        <div class="old"><small>通常</small><span>150,000<i>円</i></span></div>
-        <div class="to">▶</div>
-        <div class="new"><small>受講料</small><span>0<i>円</i></span><br><em>無料</em></div>
-      </div>
-    </div>
-    <p class="note"><b class="ast">※</b>無料なのは受講料です。当日、Claude Proプラン（月払い・1か月分／月額約3,000円）への課金が必要です（ご自身の負担）。</p>
-      <h3 class="subhead">研修の開催情報</h3>
-      <div class="card">
+      <div class="rv rv-r">
+        <h3 class="subhead">研修の開催情報</h3>
         <table>
           <tr><th>開催</th><td>毎週土日の2日間（土曜・日曜で1セット）</td></tr>
           <tr><th>時間</th><td>2日とも 11:00〜18:00</td></tr>
-          <tr><th>場所</th><td>西新宿6-12-6<br><small>新宿駅から徒歩17分／西新宿駅から徒歩5分ほど</small></td></tr>
-          <tr><th>定員</th><td><span class="cap">各回 <b>5名まで</b></span><br><small>※定員が各回5名のため、参加できない場合があります</small></td></tr>
+          <tr><th>場所</th><td>西新宿6-12-6<small>新宿駅から徒歩17分／西新宿駅から徒歩5分ほど</small></td></tr>
+          <tr><th>定員</th><td><span class="cap">各回 <b>5名まで</b></span><small>※定員が各回5名のため、参加できない場合があります</small></td></tr>
           <tr><th>持ち物</th><td>パソコン</td></tr>
           <tr><th>対象</th><td>インターンを志望する大学1・2年生</td></tr>
-          <tr><th>受講料</th><td><s>通常15万円</s> → <span class="hl">無料</span><br><small>※Claude Proプラン（月払い・月額約3,000円）の課金は別途必要</small></td></tr>
+          <tr><th>受講料</th><td><s>通常15万円</s> → <span class="hl">無料</span><small>※Claude Proプラン（月払い・月額約3,000円）の課金は別途必要</small></td></tr>
         </table>
       </div>
-      <p class="more"><a href="miraicamp/">AI研修をもっとくわしく<span class="nb">（bONd × MIRAI CAMP）→</span></a></p>
     </div>
-  </section>
+    <p class="more rv"><a href="miraicamp/">AI研修をもっとくわしく<span class="nb">（bONd × MIRAI CAMP）→</span></a></p>
+  </div>
+</section>
 
-  <section class="partners">
-    <div class="wrap">
-      <span class="eyebrow">Internship Network</span>
-      <h2>インターン紹介について詳しく</h2><div class="rule"></div>
-      <div class="pbox">
-        <div class="lbl">紹介できるインターン先リスト</div>
-        <div class="big">100<small>社以上</small></div>
-        <p class="sub">あなたの希望に合わせて、bONdが企業を探してご紹介します。</p>
-        <div class="chips">
-          <span>外資系企業のインターンも</span>
-          <span>上場企業</span>
-          <span>勤務内容もさまざま</span>
-        </div>
-        <p class="seat-note">※ご紹介まで、研修後2週間〜1か月ほどかかります<br>※必ずしもご希望通りの企業をご紹介できるとは限りません</p>
-      </div>
+<section class="intern">
+  <div class="in">
+    <div class="rv"><span class="eyebrow">Internship Network</span><h2 class="h2">インターン紹介について詳しく</h2></div>
+    <div class="lbl rv">紹介できるインターン先リスト</div>
+    <div class="big rv"><span data-count="100">100</span><small>社以上</small></div>
+    <p class="sub rv">あなたの希望に合わせて、bONdが企業を探してご紹介します。</p>
+    <div class="chips rv">
+      <span>外資系企業のインターンも</span><span>上場企業</span><span>勤務内容もさまざま</span>
     </div>
-  </section>
+    <p class="note rv">※ご紹介まで、研修後2週間〜1か月ほどかかります<br>※必ずしもご希望通りの企業をご紹介できるとは限りません</p>
+  </div>
+</section>
 
-  <section class="faq">
-    <div class="wrap">
-      <span class="eyebrow">Q &amp; A</span>
-      <h2>よくある質問</h2><div class="rule"></div>
-      <div class="qa">
-        <details><summary>パソコンが苦手でも大丈夫ですか？</summary><p>大丈夫です。苦手な方もご参加ください。</p></details>
-        <details><summary>2日間とも参加する必要がありますか？</summary><p>はい。毎週土日の2日間（11:00〜18:00）で1セットです。両日ご参加ください。</p></details>
-        <details><summary>インターン先はどう決まりますか？</summary><p>アンケートであなたのやりたいこと・興味をお聞きして、100社以上のリストから合う企業を探してご紹介します。必ずしもご希望通りの企業をご紹介できるとは限りません。</p></details>
-        <details><summary>日程の変更やキャンセルはできますか？</summary><p>はい、ご予約の日時まで変更・キャンセルができます。</p></details>
-        <details><summary>質問がある場合はどうしたらいいですか？</summary><p>公式InstagramのDMにて、お気軽にご質問ください。<br><a href="https://www.instagram.com/bond.ai.student" target="_blank" rel="noopener">公式Instagramを開く →</a></p></details>
-      </div>
-    </div>
-  </section>
-
-  <div class="bottom">
-    <div class="wrap">
-      <span class="eyebrow">Contact</span>
-      <h2>予約は公式LINEから</h2><div class="rule"></div>
-      <p>公式LINEを友だち追加して、予約フォームへお進みください</p>
-      <p class="seat seat-dark">各回 <b>5名まで</b>の少人数制｜毎週土日に開催</p>
-      <p class="seat-note seat-note-dark">※定員が各回5名のため、参加できない場合があります</p>
-      <div class="cta"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
-      <div class="sns"><p>最新情報はインスタで発信中！<br>ご質問はインスタのDMにて！</p><a href="https://www.instagram.com/bond.ai.student" target="_blank" rel="noopener">公式Instagramを見る</a></div>
+<section class="faq">
+  <div class="in">
+    <div class="rv"><span class="eyebrow">Q &amp; A</span><h2 class="h2">よくある質問</h2></div>
+    <div class="qa rv">
+      <details><summary>パソコンが苦手でも大丈夫ですか？</summary><p>大丈夫です。苦手な方もご参加ください。</p></details>
+      <details><summary>2日間とも参加する必要がありますか？</summary><p>はい。毎週土日の2日間（11:00〜18:00）で1セットです。両日ご参加ください。</p></details>
+      <details><summary>インターン先はどう決まりますか？</summary><p>アンケートであなたのやりたいこと・興味をお聞きして、100社以上のリストから合う企業を探してご紹介します。必ずしもご希望通りの企業をご紹介できるとは限りません。</p></details>
+      <details><summary>日程の変更やキャンセルはできますか？</summary><p>はい、ご予約の日時まで変更・キャンセルができます。</p></details>
+      <details><summary>質問がある場合はどうしたらいいですか？</summary><p>公式InstagramのDMにて、お気軽にご質問ください。<br><a href="https://www.instagram.com/bond.ai.student" target="_blank" rel="noopener">公式Instagramを開く →</a></p></details>
     </div>
   </div>
+</section>
+
+<section class="contact">
+  <div class="in">
+    <div class="rv"><span class="eyebrow">Contact</span><h2 class="h2">予約は公式LINEから</h2></div>
+    <p class="s rv">公式LINEを友だち追加して、予約フォームへお進みください</p>
+    <div class="rv"><span class="seat">各回 <b>5名まで</b>の少人数制｜毎週土日に開催</span></div>
+    <p class="s rv" style="font-size:.8rem">※定員が各回5名のため、参加できない場合があります</p>
+    <div class="btn-wrap rv"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
+    <div class="sns rv"><p>最新情報はインスタで発信中！<br>ご質問はインスタのDMにて！</p><a href="https://www.instagram.com/bond.ai.student" target="_blank" rel="noopener">公式Instagramを見る</a></div>
+  </div>
+</section>
 </main>
 
-<div class="fixed-cta"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
-
+<div class="fixed-cta off"><a class="btn" href="https://line.me/R/ti/p/@834qpdjd" target="_blank" rel="noopener">公式LINEから予約フォームへ</a></div>
 <footer>運営：ZeRise　／　bONd（Believe on Dream）</footer>
 
 <script>
-// 最初の予約ボタンが画面の上に消えたら、下の固定ボタンを出す
 (function(){
+  // スクロールで要素をふわっと表示
+  var els=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}
+    })},{threshold:.15,rootMargin:"0px 0px -6% 0px"});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add("on")})}
+
+  // 数字のカウントアップ（100社以上）
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var to=+el.dataset.count;if(!to||reduce||!("IntersectionObserver" in window))return;
+    el.textContent="0";
+    new IntersectionObserver(function(es,ob){es.forEach(function(e){
+      if(!e.isIntersecting)return;ob.disconnect();
+      var t0=performance.now(),d=1400;
+      (function tick(t){var p=Math.min((t-t0)/d,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+    })},{threshold:.5}).observe(el);
+  });
+
+  // 最初の予約ボタンが画面から出たら、下の固定ボタンを出す（スクロールのたびに計算しない軽い方法）
   var first=document.querySelector(".cta-near"),bar=document.querySelector(".fixed-cta");
-  function update(){bar.classList.toggle("off",first.getBoundingClientRect().bottom>0);}
-  addEventListener("scroll",update,{passive:true});
-  addEventListener("resize",update);
-  update();
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){var e=es[0];bar.classList.toggle("off",e.isIntersecting||e.boundingClientRect.top>0)}).observe(first);
+    // 画面の外にある間は、背景や帯の動きを止めて軽くする
+    [[document.querySelector(".hero"),document.querySelector(".hero")],[document.querySelector(".marq"),document.querySelector(".marq")]].forEach(function(p){
+      new IntersectionObserver(function(es){p[1].classList.toggle("paused",!es[0].isIntersecting)}).observe(p[0]);
+    });
+  }else{bar.classList.remove("off")}
 })();
 </script>
 </body>
