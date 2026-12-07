@@ -244,6 +244,12 @@ h1 .ln:nth-child(3)>span{animation-delay:.3s}
 }
 </style>
 <script>document.documentElement.classList.add("js")</script>
+<script>
+// 開いたときは、必ずページの一番上から表示する（前回の位置を復元しない）
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+(function(){var top=function(){window.scrollTo({top:0,left:0,behavior:"instant"})};
+top();addEventListener("load",top);addEventListener("pageshow",top);})();
+</script>
 </head>
 <body>
 
