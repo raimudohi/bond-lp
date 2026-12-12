@@ -245,13 +245,31 @@ h1 .ln:nth-child(3)>span{animation-delay:.3s}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 <script>
-// 開いたときは、必ずページの一番上から表示する（前回の位置を復元しない）
+// 開いたときは、必ずページの一番上から表示する。
+// スマホのブラウザは、読み込みのあとで「前のページの位置」を復元することがあるので、
+// 最初の1.5秒のあいだ何度か一番上に戻す（画面を触ったらやめる）。
 if("scrollRestoration" in history)history.scrollRestoration="manual";
-(function(){var top=function(){window.scrollTo({top:0,left:0,behavior:"instant"})};
-top();addEventListener("load",top);addEventListener("pageshow",top);})();
+(function(){
+  var root=document.documentElement,stop=false;
+  function top(){
+    if(stop)return;
+    root.style.scrollBehavior="auto";
+    window.scrollTo(0,0);root.scrollTop=0;
+    if(document.body)document.body.scrollTop=0;
+    root.style.scrollBehavior="";
+  }
+  function end(){stop=true}
+  ["touchstart","wheel","keydown","mousedown"].forEach(function(t){addEventListener(t,end,{passive:true,once:true})});
+  top();
+  document.addEventListener("DOMContentLoaded",top);
+  addEventListener("load",top);
+  addEventListener("pageshow",top);
+  [50,150,300,600,1000,1500].forEach(function(ms){setTimeout(top,ms)});
+  setTimeout(end,1600);
+})();
 </script>
 </head>
-<body>
+<body id="top">
 
 <div class="brand"><img src="../logo.webp" alt="bONd Believe on Dream" width="50" height="50"><i>×</i><img src="logo-miraicamp.png" alt="MIRAI CAMP できない過去を、できる未来へ" width="50" height="50"></div>
 
