@@ -368,6 +368,23 @@ if("scrollRestoration" in history)history.scrollRestoration="manual";
   }else{bar.classList.remove("off")}
 })();
 </script>
+<script>
+// 閲覧数とLINEボタンの回数を数える(tools/count_daily.gs へ送る)。名前などは送らない。
+// 自分の端末を数えないようにするには、一度だけURLの後ろに ?nocount=1 を付けて開く。
+(function(){
+  var URL_ = "https://script.google.com/macros/s/AKfycbzIe8G-0lCtfsGLaR9k21iw7bciUS6yvJI05ET04Bs-nLGnASKAgk128Vy-TZ-_Bpz1_w/exec"; // Apps Script のウェブアプリURLを入れる。空の間は何もしない
+  if(!URL_ || location.hostname !== "bond-lp.pages.dev") return;
+  try{
+    if(location.search.indexOf("nocount=1") > -1) localStorage.setItem("nocount", "1");
+    if(localStorage.getItem("nocount")) return;
+  }catch(e){}
+  function count(type){ if(navigator.sendBeacon) navigator.sendBeacon(URL_, type); }
+  count("view");
+  document.addEventListener("click", function(e){
+    if(e.target.closest && e.target.closest('a[href*="line.me"]')) count("line");
+  });
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b43dc13013a4444f92fc69f7f6e51d76"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
